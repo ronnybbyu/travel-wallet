@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>로니쀼 여행 지갑</title>
+<meta name="description" content="여행 서류, 일정, 예약 메모, 날씨, 회화, 환율을 내 취향대로 켜고 끄는 한 페이지 여행 지갑.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="로니쀼 여행 지갑">
+<meta property="og:description" content="내 폰 서류 보관·드라이브 링크부터 일정·날씨·회화·환율까지 한 화면에서.">
+<meta property="og:image" content="https://ronnybbyu.github.io/travel-wallet/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="로니쀼 여행 지갑">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로니쀼 여행 지갑">
+<meta name="twitter:description" content="내 폰 서류 보관·드라이브 링크부터 일정·날씨·회화·환율까지 한 화면에서.">
+<meta name="twitter:image" content="https://ronnybbyu.github.io/travel-wallet/og-image.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--sf:light-dark(#f2f4f6,#1a2027);--ink:light-dark(#191f28,#eef1f4);--mute:light-dark(#6b7684,#9aa4b0);--line:light-dark(#e5e8eb,#2a323b);--blue:#3182f6;--blue-s:light-dark(#e8f3ff,#17304f);--red:#e53e3e;--red-s:light-dark(#fff0f0,#3a1818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:52px 0 8px}
+section[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:0 0 6px;font-weight:700}
+.lede{color:var(--mute);margin:0 0 22px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:12px;border:0;font:600 14.5px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:var(--blue);color:#fff;transition:filter .15s;white-space:nowrap}.btn:hover{filter:brightness(.95)}
+.btn.soft{background:var(--blue-s);color:var(--blue)}
+.btn.gray{background:var(--sf);color:var(--ink)}
+.btn.danger{background:var(--red-s);color:var(--red)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn[aria-disabled=true],.btn:disabled{background:var(--sf);color:var(--mute);cursor:default;filter:none;opacity:.75}
+.btn[hidden]{display:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* 상단 네비 & 모바일 헤더 */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:4px;height:60px}
+.nav .brand{font-size:17px;font-weight:800;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .links{display:flex;align-items:center;gap:2px}
+.nav .links a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:9px 11px;border-radius:10px;white-space:nowrap}
+.nav .links a:hover{background:var(--sf);color:var(--ink)}
+.nav .links a[hidden]{display:none}
+.gear-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1 inherit;cursor:pointer;margin-left:8px;white-space:nowrap}
+.gear-btn:hover{background:var(--sf)}
+
+/* 히어로 */
+.hero{padding-top:28px}
+.hwrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.hcard{padding:8px 0}
+.hcard .eyebrow{font-size:14px;font-weight:600;color:var(--blue);margin:0 0 6px}
+.hcard h1{font-size:clamp(32px,4.6vw,46px);line-height:1.12;margin:0 0 10px;font-weight:800;letter-spacing:-.03em;word-break:keep-all}
+.hcard p{margin:0;max-width:34em;color:var(--mute)}
+.hcover{width:240px;aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--sf);flex:none}
+.hcover[hidden]{display:none}
+.hcover img{width:100%;height:100%;object-fit:cover;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.stat{background:var(--sf);border-radius:16px;padding:14px 16px}
+.stat small{display:block;color:var(--mute);font-size:13px}.stat b{font-size:16.5px;white-space:nowrap}
+@media(max-width:760px){.hwrap{grid-template-columns:1fr}.hcover{width:100%;max-width:340px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 서류 */
+.drive-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--sf);border-radius:16px;padding:12px 16px;margin:0 0 18px}
+.drive-status{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);margin-right:auto}
+.dot{width:8px;height:8px;border-radius:50%;background:#20c997;flex:none}.dot.warn{background:#ff9f0a}.dot.off{background:#adb5bd}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.col{background:var(--sf);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.col-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+.col-hd h3{margin:0;font-size:16px;display:flex;align-items:center;gap:6px}
+.col-hd .cnt{font-size:12.5px;font-weight:600;color:var(--mute);background:var(--bg);padding:2px 9px;border-radius:99px}
+.col-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.doc{background:var(--bg);border-radius:14px;padding:11px 11px 11px 13px;display:flex;align-items:center;gap:10px}
+.doc .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--blue-s);color:var(--blue)}
+.doc .ic.off{background:var(--sf);color:var(--mute)}
+.doc .tx{flex:1}.doc .t{font-weight:600;margin:0;font-size:14.5px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.doc .s{color:var(--mute);font-size:12.5px;margin:2px 0 0;word-break:keep-all;overflow-wrap:anywhere}
+.doc .btns{display:flex;gap:4px;flex:none;align-items:center}
+.icon-x{width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:var(--mute);cursor:pointer;font-size:16px;display:grid;place-items:center}
+.icon-x:hover{background:var(--red-s);color:var(--red)}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.empty{margin:4px 0;font-size:13.5px;color:var(--mute);padding:12px;text-align:center;background:var(--bg);border-radius:12px}
+@media(max-width:860px){.docs{grid-template-columns:1fr}}
+
+/* 일정 */
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.sec-hd h2{margin:0}.sec-hd .lede{margin:6px 0 0}
+.stays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.stay{background:var(--sf);border-radius:16px;padding:13px 15px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.stay-tx{display:grid;gap:2px}.stay small{font-size:12.5px;font-weight:600;color:var(--mute)}.stay b{font-size:15px;line-height:1.35}.stay span{font-size:12.5px;color:var(--mute)}
+.itin{display:grid;gap:14px;align-items:start}
+@media(min-width:900px){.itin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dc{border:1px solid var(--line);border-radius:22px;padding:16px 18px 10px;background:var(--bg)}
+.dh{display:flex;align-items:center;gap:8px;padding:0 0 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dno{font-size:11.5px;font-weight:800;color:var(--blue);background:var(--blue-s);padding:3px 8px;border-radius:7px;white-space:nowrap}
+.dh h3{margin:0;font-size:17.5px;line-height:1.3;margin-right:auto}
+.dh h3 small{font-size:13px;font-weight:600;color:var(--mute);margin-left:5px}
+.dl{margin:0;padding:0;list-style:none}
+.dl li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start}
+.dl li:last-child{border-bottom:0}
+.dl .tm{font-size:13.5px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;padding-top:1px}
+.dl .ti{margin:0;font-size:15px;font-weight:600;line-height:1.45;word-break:keep-all}
+.dl .td{margin:3px 0 0;font-size:13.5px;color:var(--mute);line-height:1.5;word-break:keep-all}
+@media(max-width:640px){.stays{grid-template-columns:1fr}}
+
+/* 스파 · 예약 메모 */
+.spa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.sx{border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:12px;background:var(--bg)}
+.sx .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sx h3{margin:0;font-size:19px;line-height:1.25}.sx .sub{margin:3px 0 0;font-size:13px;color:var(--mute)}
+.ok{flex:none;font-size:12px;font-weight:700;color:light-dark(#0b7a53,#4ade80);background:light-dark(#e3f8ef,#123027);padding:4px 10px;border-radius:99px}
+.sx dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:13.5px;background:var(--sf);border-radius:14px;padding:12px 14px}
+.sx dt{color:var(--mute)}.sx dd{margin:0;font-weight:500}
+@media(max-width:760px){.spa{grid-template-columns:1fr}}
+
+/* 날씨 */
+.wx-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.wx-city{min-height:38px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px inherit}
+.wn{border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:14px}
+.wn .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.wn .loc{margin:0;font-size:13px;font-weight:600;color:var(--mute)}.wn .cond{margin:3px 0 0;font-size:19px;font-weight:700}
+.wn .st{font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-s);padding:5px 10px;border-radius:99px}
+.wn .temp{display:flex;align-items:flex-start;gap:4px;margin:0;line-height:1}
+.wn .temp b{font-size:clamp(46px,6vw,58px);font-weight:800;letter-spacing:-.04em}
+.wn .temp .deg{font-size:20px;font-weight:700;color:var(--mute);margin-top:8px}
+.wn .temp .ic{font-size:26px;margin-left:6px;line-height:1.4}
+.wn .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;background:var(--sf);border-radius:14px;padding:12px 14px}
+.wn .meta dt{font-size:12px;color:var(--mute)}.wn .meta dd{margin:2px 0 0;font-size:15px;font-weight:600}
+.days{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:thin}
+.day{flex:0 0 70px;border:1px solid var(--line);border-radius:14px;padding:10px 4px;display:grid;justify-items:center;gap:2px;text-align:center;background:var(--bg)}
+.day .dw{font-size:11.5px;font-weight:600;color:var(--mute)}.day .dt{font-size:12px;font-weight:700}.day .ic{font-size:19px}.day .hi{font-size:14px;font-weight:700}.day .lo{font-size:12px;color:var(--mute)}.day .pp{font-size:11px;font-weight:600;color:var(--blue)}
+
+/* 회화 */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:0;background:var(--sf);color:var(--ink);font:600 14px inherit;cursor:pointer}
+.chips button.on{background:var(--blue);color:#fff}
+.phr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phr button{display:block;width:100%;text-align:left;background:var(--sf);border:0;border-radius:16px;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer}
+.phr button:hover{outline:2px solid var(--blue-s)}
+.phr .k{display:block;font-weight:700}.phr .v{display:block;font-size:17px;color:var(--blue);margin-top:2px;font-weight:600}.phr .p{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+@media(max-width:640px){.phr{grid-template-columns:1fr}}
+
+/* 환율 */
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px;align-items:stretch}
+.panel{background:var(--sf);border-radius:22px;padding:20px;display:grid;gap:10px;align-content:start}
+.field{background:var(--bg);border-radius:16px;padding:14px 16px;border:2px solid transparent}
+.field:focus-within{border-color:var(--blue)}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.field .row{display:flex;align-items:baseline;gap:8px}
+.field input{flex:1;border:0;background:transparent;color:var(--ink);font:700 clamp(24px,3.2vw,32px)/1.2 inherit;padding:4px 0;outline:none;width:100%}
+.field .cur{font-weight:700;color:var(--mute);white-space:nowrap}
+.mid{display:flex;justify-content:center;margin:-4px 0}
+.mid button{width:38px;height:38px;border-radius:50%;border:4px solid var(--sf);background:var(--bg);color:var(--mute);font-size:16px;cursor:pointer}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.quick button{min-height:36px;padding:0 13px;border-radius:99px;border:0;background:var(--bg);color:var(--ink);font:600 13.5px inherit;cursor:pointer}
+.rate{border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:12px;align-content:start}
+.rate .src{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.rate .big{font-size:clamp(28px,3.6vw,36px);font-weight:800;line-height:1.1}
+.rate .big small{font-size:15px;font-weight:600;color:var(--mute)}
+.cheat{width:100%;border-collapse:collapse;font-size:14px}
+.cheat td{padding:7px 0;border-top:1px solid var(--line)}.cheat td:last-child{text-align:right;font-weight:600}
+@media(max-width:820px){.fx{grid-template-columns:1fr}}
+
+/* 다이얼로그 / 설정 모달 */
+dialog{border:0;border-radius:24px;padding:0;background:var(--bg);color:var(--ink);width:min(94vw,540px);max-height:88vh;box-shadow:0 24px 64px rgba(0,0,0,.22)}
+dialog::backdrop{background:rgba(0,0,0,.52)}
+.dlg-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.dlg-hd h3{margin:0;font-size:18px}
+.dlg-body{padding:18px 20px 24px;display:grid;gap:18px;overflow-y:auto}
+.grp{display:grid;gap:10px;background:var(--sf);border-radius:16px;padding:14px 16px}
+.grp h4{margin:0;font-size:14px;color:var(--mute);font-weight:700}
+.inp-col{display:grid;gap:5px}
+.inp-col label{font-size:13px;font-weight:600;color:var(--ink)}
+.inp-col input,.inp-col select,.inp-col textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14.5px inherit}
+.tgl-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0}
+.tgl-row span{font-size:14.5px;font-weight:600}
+.tgl-row small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.switch{position:relative;width:46px;height:26px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#cbd5e1;border-radius:99px;cursor:pointer;transition:.2s}
+.slider::before{content:"";position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:var(--blue)}
+.switch input:checked + .slider::before{transform:translateX(20px)}
+.thumb-preview{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.thumb-preview img{width:88px;height:66px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+dialog#big{padding:28px 22px;text-align:center}
+#big .bk{margin:0 0 14px;color:var(--mute);font-weight:600}#big .bv{margin:0;font-size:clamp(30px,9vw,44px);font-weight:800;line-height:1.25}#big .bp{margin:10px 0 22px;color:var(--mute)}
+
+/* 모바일 하단 탭바 */
+.tabbar{display:none}
+@media(max-width:640px){
+  body{font-size:15px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .nav .links{display:none}
+  section{padding:36px 0 4px}
+  .tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;text-decoration:none;color:var(--mute);font-size:11px;font-weight:600;border-radius:10px;white-space:nowrap}
+  .tabbar a[hidden]{display:none}
+  .tabbar a.on{color:var(--blue)}
+  .tabbar svg{width:20px;height:20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <span class="brand" id="navBrand">로니쀼 여행 지갑</span>
+    <div class="links" id="navLinks">
+      <a href="#docs" data-sec="docs">서류</a>
+      <a href="#resorts" data-sec="resorts">일정</a>
+      <a href="#spa" data-sec="spa">예약</a>
+      <a href="#weather" data-sec="weather">날씨</a>
+      <a href="#talk" data-sec="talk">회화</a>
+      <a href="#fx" data-sec="fx">환율</a>
+    </div>
+    <button class="gear-btn" id="openSettings" type="button" aria-label="지갑 설정 열기">⚙️ 설정</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hwrap">
+      <div class="hcard">
+        <p class="eyebrow" id="heroEyebrow">TRAVEL WALLET</p>
+        <h1 id="heroTitle">로니쀼 여행 지갑</h1>
+        <p id="heroSub">서류, 일정, 예약 메모, 날씨, 회화, 환율을 내 여행에 맞게 골라 쓰는 한 페이지 지갑.</p>
+      </div>
+      <div class="hcover" id="heroCoverBox">
+        <img id="heroCoverImg" src="og-image.jpg" alt="여행 지갑 썸네일">
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>여행지 · 공항</small><b id="statAirport">직접 입력</b></div>
+      <div class="stat"><small>여행 기간</small><b id="statDates">날짜 미지정</b></div>
+      <div class="stat"><small>시차</small><b id="statTz">시차 확인</b></div>
+      <div class="stat"><small id="statFxLabel">오늘 환율</small><b id="heroRate">—</b></div>
+    </div>
+  </div>
+</header>
+
+<section id="docs" data-sec="docs">
+  <div class="wrap">
+    <h2>여행 서류</h2>
+    <p class="lede">내 폰이나 PC에 파일을 직접 저장하거나, 개인 Google Drive 링크를 붙여넣어 바로 열어볼 수 있어요.</p>
+    <div class="drive-bar">
+      <div class="drive-status">
+        <span class="dot"></span>
+        <span>내 기기(브라우저) 직접 저장 · Google Drive 링크 지원</span>
+      </div>
+      <a class="btn sm soft" href="https://drive.google.com/" target="_blank" rel="noopener">내 Google Drive 열기</a>
+    </div>
+    <div class="docs" id="docGrid"></div>
+    <p class="note">저장한 파일과 링크는 다른 사람과 공유되지 않고, 지금 보고 계신 내 기기 브라우저에만 안전하게 보관됩니다.</p>
+  </div>
+</section>
+
+<section id="resorts" data-sec="resorts">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div>
+        <h2>여행 일정</h2>
+        <p class="lede">숙소와 일차별 일정을 내 여행에 맞게 자유롭게 추가하고 편집하세요.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm soft" id="addStayBtn" type="button">+ 숙소 추가</button>
+        <button class="btn sm" id="addDayBtn" type="button">+ 일차 추가</button>
+      </div>
+    </div>
+    <div class="stays" id="staysGrid"></div>
+    <div class="itin" id="itinGrid"></div>
+  </div>
+</section>
+
+<section id="spa" data-sec="spa">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div>
+        <h2>예약 · 스파 메모</h2>
+        <p class="lede">스파, 투어, 픽업, 레스토랑 등 확정된 예약 내역을 한눈에 확인하세요.</p>
+      </div>
+      <button class="btn sm" id="addBookingBtn" type="button">+ 예약 추가</button>
+    </div>
+    <div class="spa" id="spaGrid"></div>
+  </div>
+</section>
+
+<section id="weather" data-sec="weather">
+  <div class="wrap">
+    <h2>실시간 날씨</h2>
+    <p class="lede">Open-Meteo에서 지금 기온과 16일 예보를 실시간으로 받아옵니다.</p>
+    <div class="wx-top">
+      <select class="wx-city" id="wxCity" aria-label="날씨 도시 선택">
+        <option value="12.2388,109.1967,Asia/Ho_Chi_Minh,나트랑 (Nha Trang)">나트랑 (베트남)</option>
+        <option value="16.0544,108.2022,Asia/Ho_Chi_Minh,다낭 (Da Nang)">다낭 (베트남)</option>
+        <option value="10.2899,103.9840,Asia/Ho_Chi_Minh,푸꾸옥 (Phu Quoc)">푸꾸옥 (베트남)</option>
+        <option value="13.7563,100.5018,Asia/Bangkok,방콕 (Bangkok)">방콕 (태국)</option>
+        <option value="35.6762,139.6503,Asia/Tokyo,도쿄 (Tokyo)">도쿄 (일본)</option>
+        <option value="34.6937,135.5023,Asia/Tokyo,오사카 (Osaka)">오사카 (일본)</option>
+        <option value="-8.4095,115.1889,Asia/Makassar,발리 (Bali)">발리 (인도네시아)</option>
+        <option value="25.0330,121.5654,Asia/Taipei,타이베이 (Taipei)">타이베이 (대만)</option>
+        <option value="33.4996,126.5312,Asia/Seoul,제주 (Jeju)">제주 (한국)</option>
+      </select>
+      <button class="btn sm gray" id="wxReload" type="button">새로고침</button>
+    </div>
+    <article class="wn">
+      <div class="hd">
+        <div><p class="loc" id="wxLoc">나트랑 (Nha Trang)</p><p class="cond" id="wxCond">불러오는 중…</p></div>
+        <span class="st" id="wxSt">연결 중</span>
+      </div>
+      <p class="temp"><b id="wxTemp">—</b><span class="deg">°C</span><span class="ic" id="wxIcon"></span></p>
+      <dl class="meta">
+        <div><dt>체감</dt><dd id="wxFeels">—</dd></div>
+        <div><dt>습도</dt><dd id="wxHum">—</dd></div>
+        <div><dt>바람</dt><dd id="wxWind">—</dd></div>
+      </dl>
+    </article>
+    <div class="days" id="wxDays"></div>
+  </div>
+</section>
+
+<section id="talk" data-sec="talk">
+  <div class="wrap">
+    <h2>여행 회화</h2>
+    <p class="lede">나라를 고른 뒤 문장을 누르면 큰 글씨로 떠서 현지 직원에게 화면만 보여줘도 바로 통해요.</p>
+    <div class="wx-top">
+      <select class="wx-city" id="talkLang" aria-label="여행 나라·언어 선택">
+        <option value="vn">베트남 (베트남어)</option>
+        <option value="jp">일본 (일본어)</option>
+        <option value="th">태국 (태국어)</option>
+        <option value="tw">대만 (중국어 번체)</option>
+        <option value="id">발리 · 인도네시아 (인도네시아어)</option>
+        <option value="en">영어권 · 유럽 공용 (영어)</option>
+      </select>
+    </div>
+    <div class="chips" id="talkTabs"></div>
+    <div class="phr" id="talkList"></div>
+  </div>
+</section>
+<dialog id="big"><p class="bk" id="bigKo"></p><p class="bv" id="bigVi"></p><p class="bp" id="bigPr"></p><button class="btn" id="bigX" type="button">닫기</button></dialog>
+
+<section id="fx" data-sec="fx">
+  <div class="wrap">
+    <h2>환율 계산기</h2>
+    <p class="lede">매일 갱신되는 국제 기준 시세로 계산합니다. 어느 칸에 입력해도 반대편이 바로 바뀌어요.</p>
+    <div class="wx-top">
+      <select class="wx-city" id="fxCur" aria-label="통화 선택">
+        <option value="vnd,100,₫,동">베트남 동 (VND · 100동 기준)</option>
+        <option value="jpy,100,¥,엔">일본 엔 (JPY · 100엔 기준)</option>
+        <option value="thb,1,฿,바트">태국 바트 (THB · 1바트 기준)</option>
+        <option value="usd,1,$,달러">미국 달러 (USD · 1달러 기준)</option>
+        <option value="twd,1,NT$,대만달러">대만 달러 (TWD · 1달러 기준)</option>
+        <option value="eur,1,€,유로">유럽 유로 (EUR · 1유로 기준)</option>
+      </select>
+    </div>
+    <div class="fx">
+      <div class="panel">
+        <div class="field"><label for="fgn" id="fgnLabel">베트남 동</label><div class="row"><input id="fgn" inputmode="numeric" autocomplete="off" value="100,000"><span class="cur" id="fgnCur">₫</span></div></div>
+        <div class="mid"><button id="fxClear" type="button" aria-label="입력 지우기">⇅</button></div>
+        <div class="field"><label for="krw">한국 원</label><div class="row"><input id="krw" inputmode="numeric" autocomplete="off"><span class="cur">원</span></div></div>
+        <div class="quick" id="quick"></div>
+      </div>
+      <div class="rate">
+        <div class="src"><span class="dot" id="fxDot"></span><span id="fxSrc">환율 불러오는 중…</span></div>
+        <div class="big" id="rateBig">—</div>
+        <table class="cheat" id="cheat"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="height:56px"></div>
+
+<nav class="tabbar" id="tabbar" aria-label="바로가기">
+  <a href="#docs" data-sec="docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>서류</a>
+  <a href="#resorts" data-sec="resorts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>일정</a>
+  <a href="#spa" data-sec="spa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s5 5.2 5 9a5 5 0 0 1-10 0c0-3.8 5-9 5-9z"/></svg>예약</a>
+  <a href="#weather" data-sec="weather"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>날씨</a>
+  <a href="#talk" data-sec="talk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>회화</a>
+  <a href="#fx" data-sec="fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/></svg>환율</a>
+</nav>
+
+<!-- 설정 모달 -->
+<dialog id="settingsDlg">
+  <div class="dlg-hd">
+    <h3>⚙️ 여행 지갑 설정</h3>
+    <button class="btn sm gray" id="closeSettings" type="button">완료</button>
+  </div>
+  <div class="dlg-body">
+    <div class="grp">
+      <h4>지갑 이름 & 썸네일 옵션</h4>
+      <div class="inp-col"><label for="cfgTitle">지갑 이름</label><input id="cfgTitle" placeholder="예: 로니쀼 여행 지갑"></div>
+      <div class="inp-col"><label for="cfgSub">한 줄 소개</label><input id="cfgSub" placeholder="예: 우리만의 여행 서류·일정 지갑"></div>
+      <div class="inp-col">
+        <label>썸네일(커버) 사진</label>
+        <div class="thumb-preview">
+          <img id="cfgThumbImg" src="og-image.jpg" alt="현재 썸네일">
+          <label class="btn sm soft" style="cursor:pointer">사진 올리기<input id="cfgThumbFile" type="file" accept="image/*" hidden></label>
+          <button class="btn sm gray" id="cfgThumbReset" type="button">기본 이미지</button>
+          <button class="btn sm danger" id="cfgThumbHide" type="button">썸네일 지우기</button>
+        </div>
+        <small style="color:var(--mute);font-size:12px">※ 카톡 등 링크 공유 미리보기(OG)는 정적 페이지 특성상 기본 로니쀼 이미지로 표시되며, 여기서 바꾼 이름·썸네일은 지갑 상단 화면에 바로 반영됩니다.</small>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h4>여행 요약 정보</h4>
+      <div class="inp-col"><label for="cfgAirport">여행지 · 공항</label><input id="cfgAirport" placeholder="예: 나트랑 깜란 CXR"></div>
+      <div class="inp-col"><label for="cfgDates">여행 기간</label><input id="cfgDates" placeholder="예: 3박 4일"></div>
+      <div class="inp-col"><label for="cfgTz">시차</label><input id="cfgTz" placeholder="예: 한국보다 2시간 늦음"></div>
+    </div>
+
+    <div class="grp">
+      <h4>섹션 표시 옵션 (원하는 부분만 켜고 끄기)</h4>
+      <div class="tgl-row"><span>여행 서류 <small>내 기기 파일 저장 · 드라이브 링크 연결</small></span><label class="switch"><input type="checkbox" data-sec-tgl="docs"><span class="slider"></span></label></div>
+      <div class="tgl-row"><span>여행 일정 <small>숙소 카드 및 일차별 타임라인</small></span><label class="switch"><input type="checkbox" data-sec-tgl="resorts"><span class="slider"></span></label></div>
+      <div class="tgl-row"><span>예약 · 스파 메모 <small>확정 예약 카드 정리</small></span><label class="switch"><input type="checkbox" data-sec-tgl="spa"><span class="slider"></span></label></div>
+      <div class="tgl-row"><span>실시간 날씨 <small>도시별 현재 기온 및 16일 예보</small></span><label class="switch"><input type="checkbox" data-sec-tgl="weather"><span class="slider"></span></label></div>
+      <div class="tgl-row"><span>여행 회화 <small>큰 글씨 보여주기</small></span><label class="switch"><input type="checkbox" data-sec-tgl="talk"><span class="slider"></span></label></div>
+      <div class="tgl-row"><span>└ 임산부(태교여행) 회화 탭 <small>끄면 일반 여행 회화만 표시</small></span><label class="switch"><input type="checkbox" id="cfgPregTalk"><span class="slider"></span></label></div>
+      <div class="tgl-row"><span>환율 계산기 <small>실시간 통화 변환</small></span><label class="switch"><input type="checkbox" data-sec-tgl="fx"><span class="slider"></span></label></div>
+    </div>
+
+    <div class="grp">
+      <h4>데이터 백업 및 초기화</h4>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm gray" id="exportBtn" type="button">설정·일정 내보내기(JSON)</button>
+        <label class="btn sm gray" style="cursor:pointer">불러오기(JSON)<input id="importFile" type="file" accept=".json" hidden></label>
+        <button class="btn sm danger" id="resetAllBtn" type="button">전체 초기화</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- 간단한 입력 모달 (숙소/일정/예약/링크 추가용) -->
+<dialog id="editDlg">
+  <div class="dlg-hd"><h3 id="editTitle">항목 추가</h3><button class="btn sm gray" id="editClose" type="button">취소</button></div>
+  <form class="dlg-body" id="editForm"></form>
+</dialog>
+
+<input type="file" id="localFileInput" hidden>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtBytes = b => b < 1024 ? b + "B" : b < 1048576 ? Math.round(b / 1024) + "KB" : (b / 1048576).toFixed(1) + "MB";
+
+const STORE_KEY = "ronibbu_travel_wallet_v1";
+
+const DEFAULT_STATE = {
+  title: "로니쀼 여행 지갑",
+  sub: "서류, 일정, 예약 메모, 날씨, 회화, 환율을 내 여행에 맞게 골라 쓰는 한 페이지 지갑.",
+  thumbMode: "default", // "default" | "custom" | "none"
+  thumbData: "",
+  airport: "직접 입력",
+  dates: "날짜 미지정",
+  tz: "시차 확인",
+  sections: { docs: true, resorts: true, spa: true, weather: true, talk: true, fx: true },
+  pregTalk: true,
+  docs: [
+    { cat: "항공권", items: [] },
+    { cat: "예약확인서", items: [] },
+    { cat: "기타서류", items: [] }
+  ],
+  stays: [],
+  days: [
+    { label: "1일차", sub: "출발", items: [{ tm: "09:00", ti: "여기에 첫 일정을 추가해 보세요", td: "오른쪽 + 버튼으로 시간과 메모를 자유롭게 넣을 수 있어요." }] }
+  ],
+  bookings: [],
+  wxCity: "12.2388,109.1967,Asia/Ho_Chi_Minh,나트랑 (Nha Trang)",
+  talkLang: "vn",
+  fxCur: "vnd,100,₫,동"
+};
+
+let state = structuredClone(DEFAULT_STATE);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && typeof saved === "object") {
+    state = { ...structuredClone(DEFAULT_STATE), ...saved, sections: { ...DEFAULT_STATE.sections, ...(saved.sections || {}) } };
+  }
+} catch(e) {}
+const saveState = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {} };
+
+/* ===== 상단·히어로·섹션 표시 반영 ===== */
+function applyMetaAndVisibility() {
+  document.title = state.title || "로니쀼 여행 지갑";
+  $("navBrand").textContent = state.title || "로니쀼 여행 지갑";
+  $("heroTitle").textContent = state.title || "로니쀼 여행 지갑";
+  $("heroSub").textContent = state.sub || "";
+  $("statAirport").textContent = state.airport || "직접 입력";
+  $("statDates").textContent = state.dates || "날짜 미지정";
+  $("statTz").textContent = state.tz || "시차 확인";
+
+  if (state.thumbMode === "none") {
+    $("heroCoverBox").hidden = true;
+    $("cfgThumbImg").src = "og-image.jpg";
+  } else if (state.thumbMode === "custom" && state.thumbData) {
+    $("heroCoverBox").hidden = false;
+    $("heroCoverImg").src = state.thumbData;
+    $("cfgThumbImg").src = state.thumbData;
+  } else {
+    $("heroCoverBox").hidden = false;
+    $("heroCoverImg").src = "og-image.jpg";
+    $("cfgThumbImg").src = "og-image.jpg";
+  }
+
+  let visibleCount = 0;
+  Object.entries(state.sections).forEach(([k, on]) => {
+    const sec = document.querySelector(`section[data-sec="${k}"]`);
+    const navA = document.querySelector(`#navLinks a[data-sec="${k}"]`);
+    const tabA = document.querySelector(`#tabbar a[data-sec="${k}"]`);
+    if (sec) sec.hidden = !on;
+    if (navA) navA.hidden = !on;
+    if (tabA) tabA.hidden = !on;
+    if (on) visibleCount++;
+  });
+  $("tabbar").style.gridTemplateColumns = `repeat(${Math.max(1, visibleCount)}, 1fr)`;
+}
+
+/* ===== 내 기기 파일 저장 (IndexedDB) & 서류 렌더링 ===== */
+let uploadTargetCatIdx = 0;
+const IDB_NAME = "ronibbu_travel_wallet_files_v1";
+const IDB_STORE = "files";
+
+function openFileDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+        req.result.createObjectStore(IDB_STORE, { keyPath: "id" });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveLocalFile(id, file) {
+  const db = await openFileDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, "readwrite");
+    tx.objectStore(IDB_STORE).put({ id, name: file.name, type: file.type, size: file.size, blob: file });
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function getLocalFile(id) {
+  const db = await openFileDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, "readonly");
+    const req = tx.objectStore(IDB_STORE).get(id);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function deleteLocalFile(id) {
+  try {
+    const db = await openFileDB();
+    await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).delete(id);
+      tx.oncomplete = resolve;
+      tx.onerror = resolve;
+    });
+  } catch(e) {}
+}
+
+async function clearAllLocalFiles() {
+  try {
+    const db = await openFileDB();
+    await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).clear();
+      tx.oncomplete = resolve;
+      tx.onerror = resolve;
+    });
+  } catch(e) {}
+}
+
+$("localFileInput").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    const id = "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    await saveLocalFile(id, file);
+    state.docs[uploadTargetCatIdx].items.push({
+      t: file.name,
+      s: `${fmtBytes(file.size)} · 내 기기 저장됨`,
+      localId: id
+    });
+    saveState();
+    renderDocs();
+  } catch(err) {
+    alert("기기 저장 공간에 파일을 저장하지 못했습니다. Google Drive 링크 추가를 이용해 보세요.");
+  }
+});
+
+const FILE_IC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+function renderDocs() {
+  $("docGrid").innerHTML = state.docs.map((c, ci) => `
+    <div class="col">
+      <div class="col-hd"><h3>${esc(c.cat)}</h3><span class="cnt">${c.items.length}</span></div>
+      ${c.items.length ? c.items.map((item, ii) => `
+        <div class="doc">
+          <div class="ic">${FILE_IC}</div>
+          <div class="tx"><p class="t">${esc(item.t)}</p><p class="s">${esc(item.s)}</p></div>
+          <div class="btns">
+            ${item.localId
+              ? `<button class="btn sm" type="button" data-open-local="${esc(item.localId)}">열기</button>`
+              : `<a class="btn sm" href="${esc(item.url)}" target="_blank" rel="noopener">열기</a>`}
+            <button class="icon-x" type="button" data-del-doc="${ci}:${ii}" aria-label="삭제">×</button>
+          </div>
+        </div>
+      `).join("") : `<p class="empty">등록된 서류가 없어요</p>`}
+      <div class="col-acts">
+        <button class="btn sm soft" type="button" data-up-doc="${ci}">+ 파일 저장</button>
+        <button class="btn sm gray" type="button" data-link-doc="${ci}">+ 드라이브 링크</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+$("docGrid").addEventListener("click", async (e) => {
+  const up = e.target.closest("[data-up-doc]");
+  if (up) {
+    uploadTargetCatIdx = +up.dataset.upDoc;
+    $("localFileInput").click();
+    return;
+  }
+  const openLocal = e.target.closest("[data-open-local]");
+  if (openLocal) {
+    const rec = await getLocalFile(openLocal.dataset.openLocal);
+    if (!rec || !rec.blob) {
+      alert("저장된 파일을 찾을 수 없습니다. 다시 첨부해 주세요.");
+      return;
+    }
+    const blobUrl = URL.createObjectURL(rec.blob);
+    const w = window.open(blobUrl, "_blank");
+    if (!w) {
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = rec.name || "document";
+      a.click();
+    }
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    return;
+  }
+  const lk = e.target.closest("[data-link-doc]");
+  if (lk) {
+    const ci = +lk.dataset.linkDoc;
+    openEditModal("드라이브·파일 링크 추가", [
+      { name: "t", label: "서류 이름", placeholder: "예: 왕복 항공권 e-티켓" },
+      { name: "s", label: "메모", placeholder: "예: 출국·귀국 확인서" },
+      { name: "url", label: "Google Drive 또는 파일 링크", placeholder: "https://drive.google.com/..." }
+    ], (v) => {
+      if (!v.t || !v.url) return;
+      state.docs[ci].items.push({ t: v.t, s: v.s || "링크 연결됨", url: v.url });
+      saveState(); renderDocs();
+    });
+    return;
+  }
+  const del = e.target.closest("[data-del-doc]");
+  if (del) {
+    const [ci, ii] = del.dataset.delDoc.split(":").map(Number);
+    const removed = state.docs[ci].items.splice(ii, 1)[0];
+    if (removed && removed.localId) await deleteLocalFile(removed.localId);
+    saveState(); renderDocs();
+  }
+});
+
+/* ===== 일정 (숙소 + 일차별) ===== */
+function renderItinerary() {
+  $("staysGrid").innerHTML = state.stays.length ? state.stays.map((st, i) => `
+    <div class="stay">
+      <div class="stay-tx"><small>${esc(st.period)}</small><b>${esc(st.name)}</b><span>${esc(st.memo)}</span></div>
+      <button class="icon-x" type="button" data-del-stay="${i}" aria-label="숙소 삭제">×</button>
+    </div>
+  `).join("") : `<div class="empty" style="grid-column:1/-1">+ 숙소 추가 버튼으로 머무는 숙소를 등록해 보세요</div>`;
+
+  $("itinGrid").innerHTML = state.days.map((d, di) => `
+    <article class="dc">
+      <div class="dh">
+        <span class="dno">${esc(d.label)}</span>
+        <h3>${esc(d.sub || "")}</h3>
+        <button class="btn sm soft" type="button" data-add-item="${di}">+ 일정</button>
+        <button class="icon-x" type="button" data-del-day="${di}" aria-label="일차 삭제">×</button>
+      </div>
+      <ul class="dl">
+        ${d.items.length ? d.items.map((it, ii) => `
+          <li>
+            <span class="tm">${esc(it.tm)}</span>
+            <div><p class="ti">${esc(it.ti)}</p>${it.td ? `<p class="td">${esc(it.td)}</p>` : ""}</div>
+            <button class="icon-x" type="button" data-del-item="${di}:${ii}" aria-label="일정 삭제">×</button>
+          </li>
+        `).join("") : `<li><span class="tm">—</span><div><p class="ti" style="color:var(--mute)">일정이 비어 있어요</p></div><span></span></li>`}
+      </ul>
+    </article>
+  `).join("");
+}
+
+$("addStayBtn").addEventListener("click", () => {
+  openEditModal("숙소 추가", [
+    { name: "period", label: "숙박 기간", placeholder: "예: 1~2일차 · 1박" },
+    { name: "name", label: "숙소명", placeholder: "예: OO 리조트" },
+    { name: "memo", label: "객실·체크인 메모", placeholder: "예: 조식 포함 · 15:00 체크인" }
+  ], (v) => {
+    if (!v.name) return;
+    state.stays.push(v); saveState(); renderItinerary();
+  });
+});
+
+$("addDayBtn").addEventListener("click", () => {
+  const nextNo = state.days.length + 1;
+  openEditModal("일차 추가", [
+    { name: "label", label: "일차", value: `${nextNo}일차` },
+    { name: "sub", label: "테마 · 이동 요약", placeholder: "예: 시내 투어 · 스파" }
+  ], (v) => {
+    if (!v.label) return;
+    state.days.push({ label: v.label, sub: v.sub, items: [] }); saveState(); renderItinerary();
+  });
+});
+
+$("resorts").addEventListener("click", (e) => {
+  const ds = e.target.closest("[data-del-stay]");
+  if (ds) { state.stays.splice(+ds.dataset.delStay, 1); saveState(); renderItinerary(); return; }
+  const dd = e.target.closest("[data-del-day]");
+  if (dd) { state.days.splice(+dd.dataset.delDay, 1); saveState(); renderItinerary(); return; }
+  const ai = e.target.closest("[data-add-item]");
+  if (ai) {
+    const di = +ai.dataset.addItem;
+    openEditModal(`${state.days[di].label} 일정 추가`, [
+      { name: "tm", label: "시간", placeholder: "예: 14:00" },
+      { name: "ti", label: "일정 제목", placeholder: "예: 리조트 체크인" },
+      { name: "td", label: "상세 메모", placeholder: "예: 픽업 차량 번호 / 준비물" }
+    ], (v) => {
+      if (!v.ti) return;
+      state.days[di].items.push({ tm: v.tm || "종일", ti: v.ti, td: v.td }); saveState(); renderItinerary();
+    });
+    return;
+  }
+  const di = e.target.closest("[data-del-item]");
+  if (di) {
+    const [a, b] = di.dataset.delItem.split(":").map(Number);
+    state.days[a].items.splice(b, 1); saveState(); renderItinerary();
+  }
+});
+
+/* ===== 예약 · 스파 메모 ===== */
+function renderBookings() {
+  $("spaGrid").innerHTML = state.bookings.length ? state.bookings.map((b, i) => `
+    <article class="sx">
+      <div class="hd">
+        <div><h3>${esc(b.name)}</h3><p class="sub">${esc(b.sub)}</p></div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <span class="ok">${esc(b.status || "예약 확정")}</span>
+          <button class="icon-x" type="button" data-del-bk="${i}" aria-label="예약 삭제">×</button>
+        </div>
+      </div>
+      <dl>
+        <dt>일시</dt><dd>${esc(b.when || "—")}</dd>
+        <dt>인원·옵션</dt><dd>${esc(b.opt || "—")}</dd>
+        <dt>픽업·위치</dt><dd>${esc(b.place || "—")}</dd>
+        <dt>금액</dt><dd>${esc(b.price || "—")}</dd>
+      </dl>
+    </article>
+  `).join("") : `<div class="empty" style="grid-column:1/-1">+ 예약 추가 버튼으로 스파·투어·식당 예약을 정리해 보세요</div>`;
+}
+
+$("addBookingBtn").addEventListener("click", () => {
+  openEditModal("예약 메모 추가", [
+    { name: "name", label: "업체 · 예약명", placeholder: "예: 스파 커플 마사지" },
+    { name: "sub", label: "영문명 · 지점", placeholder: "예: Local Spa" },
+    { name: "status", label: "상태", value: "예약 확정" },
+    { name: "when", label: "일시", placeholder: "예: 2일차 13:00 · 90분" },
+    { name: "opt", label: "인원 · 프로그램", placeholder: "예: 성인 2명 · 아로마" },
+    { name: "place", label: "픽업 · 위치", placeholder: "예: 숙소 로비 픽업" },
+    { name: "price", label: "금액", placeholder: "예: 현장 결제" }
+  ], (v) => {
+    if (!v.name) return;
+    state.bookings.push(v); saveState(); renderBookings();
+  });
+});
+
+$("spaGrid").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-del-bk]");
+  if (b) { state.bookings.splice(+b.dataset.delBk, 1); saveState(); renderBookings(); }
+});
+
+/* ===== 날씨 (Open-Meteo) ===== */
+const WCODE = {0:["맑음","☀️"],1:["대체로 맑음","🌤️"],2:["구름 조금","⛅"],3:["흐림","☁️"],45:["안개","🌫️"],51:["이슬비","🌦️"],61:["비","🌧️"],63:["비","🌧️"],80:["소나기","🌦️"],95:["뇌우","⛈️"]};
+const WD = ["일","월","화","수","목","금","토"];
+async function loadWx() {
+  const [lat, lon, tz, label] = (state.wxCity || DEFAULT_STATE.wxCity).split(",");
+  $("wxLoc").textContent = label;
+  $("wxSt").textContent = "불러오는 중";
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=${encodeURIComponent(tz)}&forecast_days=14`;
+    const r = await fetch(url, { cache: "no-store" });
+    const d = await r.json();
+    const c = d.current || {}, dl = d.daily || {};
+    const [cond, ic] = WCODE[c.weather_code] || ["맑음·구름","🌤️"];
+    $("wxCond").textContent = cond; $("wxIcon").textContent = ic;
+    $("wxTemp").textContent = Math.round(c.temperature_2m);
+    $("wxFeels").textContent = Math.round(c.apparent_temperature) + "°";
+    $("wxHum").textContent = Math.round(c.relative_humidity_2m) + "%";
+    $("wxWind").textContent = Math.round(c.wind_speed_10m) + "km/h";
+    $("wxSt").textContent = "실시간";
+    $("wxDays").innerHTML = (dl.time || []).map((t, i) => {
+      const dt = new Date(t + "T00:00:00");
+      const [, dic] = WCODE[dl.weather_code[i]] || ["날씨","🌤️"];
+      return `<div class="day"><span class="dw">${WD[dt.getDay()]}</span><span class="dt">${dt.getMonth()+1}/${dt.getDate()}</span><span class="ic">${dic}</span><b class="hi">${Math.round(dl.temperature_2m_max[i])}°</b><span class="lo">${Math.round(dl.temperature_2m_min[i])}°</span><span class="pp">${dl.precipitation_probability_max?.[i] ?? 0}%</span></div>`;
+    }).join("");
+  } catch(e) {
+    $("wxCond").textContent = "날씨를 불러오지 못했어요"; $("wxSt").textContent = "오프라인";
+  }
+}
+$("wxCity").value = state.wxCity;
+$("wxCity").addEventListener("change", () => { state.wxCity = $("wxCity").value; saveState(); loadWx(); });
+$("wxReload").addEventListener("click", loadWx);
+
+/* ===== 회화 ===== */
+const TALK_BY_LANG = {
+  vn: [
+    { id: "basic", c: "기본 인사", p: [["안녕하세요","Xin chào","씬 짜오"],["감사합니다","Cảm ơn","깜 언"],["죄송합니다","Xin lỗi","씬 로이"],["영어 가능하세요?","Bạn có nói tiếng Anh không?","반 꼬 노이 띠엥 아인 콩"]] },
+    { id: "preg", c: "임산부", p: [["저 임산부예요","Tôi đang mang thai","또이 당 망 타이"],["배는 누르지 말아 주세요","Xin đừng ấn vào bụng","씬 등 언 바오 붕"],["부드럽게 마사지해 주세요","Làm nhẹ tay giúp tôi nhé","람 녜 따이 줍 또이 녜"],["완전히 익혀서 주세요","Làm chín kỹ giúp tôi nhé","람 찐 끼 줍 또이 녜"],["카페인·술은 못 마셔요","Không caffeine, không rượu bia","콩 카페인, 콩 즈어우 비아"]] },
+    { id: "food", c: "식당", p: [["고수 빼 주세요","Không rau mùi","콩 자우 무이"],["맵지 않게 해 주세요","Không cay nhé","콩 까이 녜"],["얼음 빼 주세요","Không đá nhé","콩 다 녜"],["계산해 주세요","Tính tiền giúp tôi","띤 띠엔 줍 또이"]] },
+    { id: "shop", c: "쇼핑 · 이동", p: [["얼마예요?","Bao nhiêu tiền?","바오 니에우 띠엔"],["미터기로 가 주세요","Đi theo đồng hồ nhé","디 테오 동 호 녜"],["여기서 세워 주세요","Dừng ở đây giúp tôi","증 어 다이 줍 또이"]] },
+    { id: "sos", c: "긴급", p: [["도와주세요!","Cứu tôi với!","끄우 또이 버이"],["병원에 가야 해요","Tôi cần đi bệnh viện","또이 껀 디 베인 비엔"],["약국이 어디예요?","Hiệu thuốc ở đâu?","히에우 투옥 어 더우"]] }
+  ],
+  jp: [
+    { id: "basic", c: "기본 인사", p: [["안녕하세요","こんにちは","곤니치와"],["감사합니다","ありがとうございます","아리가토 고자이마스"],["죄송합니다","すみません","스미마센"],["영어 가능하세요?","英語は話せますか？","에이고와 하나세마스카"]] },
+    { id: "preg", c: "임산부", p: [["저 임산부예요","妊娠中です","닌신추데스"],["배는 누르지 말아 주세요","お腹は押さないでください","오나카와 오사나이데 쿠다사이"],["부드럽게 마사지해 주세요","やさしくマッサージしてください","야사시쿠 맛사지 시테 쿠다사이"],["완전히 익혀서 주세요","しっかり火を通してください","싯카리 히오 토시테 쿠다사이"],["카페인·술은 못 마셔요","カフェインとお酒は飲めません","카페인토 오사케와 노메마센"]] },
+    { id: "food", c: "식당", p: [["고수 빼 주세요","パクチー抜きでお願いします","파쿠치 누키데 오네가이시마스"],["맵지 않게 해 주세요","辛くしないでください","카라쿠 시나이데 쿠다사이"],["얼음 빼 주세요","氷抜きでお願いします","코오리 누키데 오네가이시마스"],["계산해 주세요","お会計お願いします","오카이케이 오네가이시마스"]] },
+    { id: "shop", c: "쇼핑 · 이동", p: [["얼마예요?","いくらですか？","이쿠라데스카"],["여기 주소로 가 주세요","この住所までお願いします","코노 주쇼마데 오네가이시마스"],["여기서 세워 주세요","ここで止めてください","코코데 토메테 쿠다사이"]] },
+    { id: "sos", c: "긴급", p: [["도와주세요!","助けてください！","타스케테 쿠다사이"],["병원에 가야 해요","病院に行きたいです","뵤인니 이키타이데스"],["약국이 어디예요?","薬局はどこですか？","약쿄쿠와 도코데스카"]] }
+  ],
+  th: [
+    { id: "basic", c: "기본 인사", p: [["안녕하세요","สวัสดีค่ะ / ครับ","싸왓디 카 / 크랍"],["감사합니다","ขอบคุณค่ะ / ครับ","컵쿤 카 / 크랍"],["죄송합니다","ขอโทษค่ะ / ครับ","커톳 카 / 크랍"],["영어 가능하세요?","พูดภาษาอังกฤษได้ไหมคะ","풋 파사 앙끄릿 다이 마이 카"]] },
+    { id: "preg", c: "임산부", p: [["저 임산부예요","ฉันกำลังตั้งครรภ์ค่ะ","찬 깜랑 땅칸 카"],["배는 누르지 말아 주세요","กรุณาอย่ากดที่ท้องนะคะ","까루나 야 껫 티 텅 나 카"],["부드럽게 마사지해 주세요","ช่วยนวดเบาๆ นะคะ","추어이 누엇 바오바오 나 카"],["완전히 익혀서 주세요","ขอแบบสุกๆ นะคะ","커 뱁 쑥쑥 나 카"],["카페인·술은 못 마셔요","ไม่ดื่มคาเฟอีนและแอลกอฮอล์ค่ะ","마이 듬 카페인 래 애응꺼허 카"]] },
+    { id: "food", c: "식당", p: [["고수 빼 주세요","ไม่ใส่ผักชีนะคะ","마이 싸이 팍치 나 카"],["맵지 않게 해 주세요","ไม่เผ็ดนะคะ","마이 펫 나 카"],["얼음 빼 주세요","ไม่ใส่น้ำแข็งนะคะ","마이 싸이 남캥 나 카"],["계산해 주세요","เช็กบิลด้วยค่ะ","첵빈 두어이 카"]] },
+    { id: "shop", c: "쇼핑 · 이동", p: [["얼마예요?","ราคาเท่าไหร่คะ","라카 타오라이 카"],["미터기로 가 주세요","กดมิเตอร์ด้วยนะคะ","껫 미떠 두어이 나 카"],["여기서 세워 주세요","จอดตรงนี้ค่ะ","쩟 뜨롱니 카"]] },
+    { id: "sos", c: "긴급", p: [["도와주세요!","ช่วยด้วยค่ะ!","추어이 두어이 카"],["병원에 가야 해요","ต้องไปโรงพยาบาลค่ะ","똔 빠이 롱파야반 카"],["약국이 어디예요?","ร้านขายยาอยู่ที่ไหนคะ","란카이야 유 티나이 카"]] }
+  ],
+  tw: [
+    { id: "basic", c: "기본 인사", p: [["안녕하세요","你好","니하오"],["감사합니다","謝謝","셰셰"],["죄송합니다","不好意思","부하오이쓰"],["영어 가능하세요?","請問會說英文嗎？","칭원 훼이 슈오 잉원 마"]] },
+    { id: "preg", c: "임산부", p: [["저 임산부예요","我是孕婦","워 스 윈푸"],["배는 누르지 말아 주세요","請不要按壓肚子","칭 부야오 안야 두즈"],["부드럽게 마사지해 주세요","請幫我按輕一點","칭 방 워 안 칭 이디엔"],["완전히 익혀서 주세요","請幫我煮全熟","칭 방 워 주 취엔슈"],["카페인·술은 못 마셔요","不能喝咖啡因和酒","부능 허 카페이인 한 지우"]] },
+    { id: "food", c: "식당", p: [["고수 빼 주세요","不要香菜","부야오 샹차이"],["맵지 않게 해 주세요","不要辣","부야오 라"],["얼음 빼 주세요","去冰","취빙"],["계산해 주세요","買單 / 結帳","마이단 / 지에장"]] },
+    { id: "shop", c: "쇼핑 · 이동", p: [["얼마예요?","這個多少錢？","저거 두어샤오 치엔"],["여기 주소로 가 주세요","請載我到這個地址","칭 자이 워 따오 저거 띠즈"],["여기서 세워 주세요","請在這裡停車","칭 자이 저리 팅처"]] },
+    { id: "sos", c: "긴급", p: [["도와주세요!","請幫幫我！","칭 방방 워"],["병원에 가야 해요","我需要去醫院","워 쉬야오 취 이위엔"],["약국이 어디예요?","請問藥局在哪裡？","칭원 야오쥐 자이 나리"]] }
+  ],
+  id: [
+    { id: "basic", c: "기본 인사", p: [["안녕하세요","Halo / Selamat pagi","할로 / 슬라맛 파기"],["감사합니다","Terima kasih","뜨리마 까시"],["죄송합니다","Maaf / Permisi","마아프 / 뻐르미시"],["영어 가능하세요?","Bisa bahasa Inggris?","비사 바하사 잉그리스"]] },
+    { id: "preg", c: "임산부", p: [["저 임산부예요","Saya sedang hamil","사야 스당 하밀"],["배는 누르지 말아 주세요","Tolong jangan tekan perut saya","똘롱 장안 뜨깐 뻐룻 사야"],["부드럽게 마사지해 주세요","Pijat pelan-pelan ya","삐잣 쁠란쁠란 야"],["완전히 익혀서 주세요","Tolong masak sampai matang","똘롱 마삭 삼빠이 마땅"],["카페인·술은 못 마셔요","Tanpa kafein dan alkohol","딴빠 카페인 단 알코올"]] },
+    { id: "food", c: "식당", p: [["고수 빼 주세요","Tidak pakai ketumbar","띠닥 빠까이 끄뚬바르"],["맵지 않게 해 주세요","Tidak pedas ya","띠닥 뻐다스 야"],["얼음 빼 주세요","Tanpa es batu","딴빠 에스 바뚜"],["계산해 주세요","Minta bonnya ya","민따 본냐 야"]] },
+    { id: "shop", c: "쇼핑 · 이동", p: [["얼마예요?","Berapa harganya?","브라빠 하르가냐"],["미터기로 가 주세요","Pakai argo ya","빠까이 아르고 야"],["여기서 세워 주세요","Berhenti di sini ya","브르흔띠 디 시니 야"]] },
+    { id: "sos", c: "긴급", p: [["도와주세요!","Tolong saya!","똘롱 사야"],["병원에 가야 해요","Saya harus ke rumah sakit","사야 하루스 끄 루마 사낏"],["약국이 어디예요?","Di mana apotek?","디 마나 아뽀떽"]] }
+  ],
+  en: [
+    { id: "basic", c: "기본 인사", p: [["안녕하세요","Hello / Hi there","헬로 / 하이 데어"],["감사합니다","Thank you so much","땡큐 쏘 머치"],["죄송합니다 / 실례합니다","Excuse me / Sorry","익스큐즈 미 / 쏘리"],["천천히 말해 주세요","Could you speak slowly?","쿠쥬 스픽 슬로울리"]] },
+    { id: "preg", c: "임산부", p: [["저 임산부예요","I am pregnant","아이 엠 프레그넌트"],["배는 누르지 말아 주세요","Please don't press my belly","플리즈 돈트 프레스 마이 벨리"],["부드럽게 마사지해 주세요","Gentle massage please","젠틀 마사지 플리즈"],["완전히 익혀서 주세요","Please cook it well-done","플리즈 쿡 잇 웰던"],["카페인·술은 못 마셔요","No caffeine and no alcohol","노 카페인 앤 노 알코올"]] },
+    { id: "food", c: "식당", p: [["고수 빼 주세요","No cilantro please","노 실란트로 플리즈"],["맵지 않게 해 주세요","Not spicy please","낫 스파이시 플리즈"],["얼음 빼 주세요","No ice please","노 아이스 플리즈"],["계산해 주세요","Check please","체크 플리즈"]] },
+    { id: "shop", c: "쇼핑 · 이동", p: [["얼마예요?","How much is this?","하우 머치 이즈 디스"],["이 주소로 가 주세요","Please take me to this address","플리즈 테이크 미 투 디스 어드레스"],["여기서 세워 주세요","Please stop right here","플리즈 스탑 라잇 히어"]] },
+    { id: "sos", c: "긴급", p: [["도와주세요!","Please help me!","플리즈 헬프 미"],["병원에 가야 해요","I need to go to a hospital","아이 니드 투 고 투 어 하스피탈"],["약국이 어디예요?","Where is the nearest pharmacy?","웨어 이즈 더 니어리스트 파머시"]] }
+  ]
+};
+let tk = 0;
+function currentTalkList() {
+  const lang = state.talkLang || "vn";
+  const all = TALK_BY_LANG[lang] || TALK_BY_LANG.vn;
+  return all.filter(t => state.pregTalk || t.id !== "preg");
+}
+function renderTalk() {
+  const list = currentTalkList();
+  if (tk >= list.length) tk = 0;
+  $("talkLang").value = state.talkLang || "vn";
+  $("talkTabs").innerHTML = list.map((t, i) => `<button type="button" data-i="${i}" class="${i===tk?'on':''}">${esc(t.c)}</button>`).join("");
+  $("talkList").innerHTML = list[tk].p.map((p, i) => `<button type="button" data-i="${i}"><span class="k">${esc(p[0])}</span><span class="v">${esc(p[1])}</span><span class="p">${esc(p[2])}</span></button>`).join("");
+}
+$("talkLang").addEventListener("change", () => { state.talkLang = $("talkLang").value; tk = 0; saveState(); renderTalk(); });
+$("talkTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tk = +b.dataset.i; renderTalk(); } });
+$("talkList").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const list = currentTalkList();
+  const p = list[tk].p[+b.dataset.i];
+  $("bigKo").textContent = p[0]; $("bigVi").textContent = p[1]; $("bigPr").textContent = p[2]; $("big").showModal();
+});
+$("bigX").addEventListener("click", () => $("big").close());
+
+/* ===== 환율 ===== */
+let fxRate = 5.07, fxLast = "fgn";
+const num = s => Number(String(s).replace(/[^\d.]/g, "")) || 0;
+const fmt = n => Math.round(n).toLocaleString("ko-KR");
+function getFxMeta() {
+  const [code, unit, sym, name] = (state.fxCur || DEFAULT_STATE.fxCur).split(",");
+  return { code, unit: +unit, sym, name };
+}
+function calcFx() {
+  const { unit } = getFxMeta();
+  if (fxLast === "fgn") { const v = num($("fgn").value); $("krw").value = v ? fmt(v * fxRate / unit) : ""; }
+  else { const k = num($("krw").value); $("fgn").value = k ? fmt(k / fxRate * unit) : ""; }
+}
+async function loadFx() {
+  const { code, unit, sym, name } = getFxMeta();
+  $("fgnLabel").textContent = `${code.toUpperCase()} (${name})`;
+  $("fgnCur").textContent = sym;
+  $("statFxLabel").textContent = `오늘 ${unit}${name}`;
+  $("fxSrc").textContent = "환율 불러오는 중…";
+  try {
+    const r = await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${code}.min.json`, { cache: "no-store" });
+    const d = await r.json();
+    fxRate = d[code].krw * unit;
+    $("fxDot").className = "dot";
+    $("fxSrc").textContent = `환율 API 실시간 · ${d.date || "오늘"} 기준`;
+  } catch(e) {
+    $("fxDot").className = "dot warn";
+    $("fxSrc").textContent = "기본 환율 표시 중";
+  }
+  $("rateBig").innerHTML = `${fxRate.toFixed(2)}원 <small>/ ${unit}${name}</small>`;
+  $("heroRate").textContent = fmt(fxRate) + "원";
+  const presets = unit === 100 ? [10000, 50000, 100000, 500000] : [10, 50, 100, 500];
+  if (!num($("fgn").value)) $("fgn").value = fmt(presets[2]);
+  $("quick").innerHTML = presets.map(v => `<button type="button" data-v="${v}">${fmt(v)}${name}</button>`).join("");
+  $("cheat").innerHTML = presets.map(v => `<tr><td>${fmt(v)}${name}</td><td>${fmt(v * fxRate / unit)}원</td></tr>`).join("");
+  calcFx();
+}
+$("fxCur").value = state.fxCur;
+$("fxCur").addEventListener("change", () => { state.fxCur = $("fxCur").value; saveState(); loadFx(); });
+$("fgn").addEventListener("input", () => { fxLast = "fgn"; const n = num($("fgn").value); $("fgn").value = n ? fmt(n) : ""; calcFx(); });
+$("krw").addEventListener("input", () => { fxLast = "krw"; const n = num($("krw").value); $("krw").value = n ? fmt(n) : ""; calcFx(); });
+$("quick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("fgn").value = fmt(+b.dataset.v); fxLast = "fgn"; calcFx(); });
+$("fxClear").addEventListener("click", () => { $("fgn").value = ""; $("krw").value = ""; $("fgn").focus(); });
+
+/* ===== 설정 모달 & 편집 모달 ===== */
+function openSettingsModal() {
+  $("cfgTitle").value = state.title;
+  $("cfgSub").value = state.sub;
+  $("cfgAirport").value = state.airport;
+  $("cfgDates").value = state.dates;
+  $("cfgTz").value = state.tz;
+  $("cfgPregTalk").checked = !!state.pregTalk;
+  document.querySelectorAll("[data-sec-tgl]").forEach(el => {
+    el.checked = !!state.sections[el.dataset.secTgl];
+  });
+  $("settingsDlg").showModal();
+}
+$("openSettings").addEventListener("click", openSettingsModal);
+$("closeSettings").addEventListener("click", () => $("settingsDlg").close());
+
+["cfgTitle","cfgSub","cfgAirport","cfgDates","cfgTz"].forEach(id => {
+  const map = { cfgTitle:"title", cfgSub:"sub", cfgAirport:"airport", cfgDates:"dates", cfgTz:"tz" };
+  $(id).addEventListener("input", () => {
+    state[map[id]] = $(id).value;
+    saveState();
+    applyMetaAndVisibility();
+  });
+});
+
+document.querySelectorAll("[data-sec-tgl]").forEach(el => {
+  el.addEventListener("change", () => {
+    state.sections[el.dataset.secTgl] = el.checked;
+    saveState();
+    applyMetaAndVisibility();
+  });
+});
+$("cfgPregTalk").addEventListener("change", () => { state.pregTalk = $("cfgPregTalk").checked; saveState(); renderTalk(); });
+
+$("cfgThumbFile").addEventListener("change", (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    state.thumbMode = "custom"; state.thumbData = String(rd.result);
+    saveState(); applyMetaAndVisibility();
+  };
+  rd.readAsDataURL(f);
+});
+$("cfgThumbReset").addEventListener("click", () => { state.thumbMode = "default"; state.thumbData = ""; saveState(); applyMetaAndVisibility(); });
+$("cfgThumbHide").addEventListener("click", () => { state.thumbMode = "none"; saveState(); applyMetaAndVisibility(); });
+
+$("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "travel-wallet-backup.json";
+  a.click();
+});
+$("importFile").addEventListener("change", (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const imported = JSON.parse(String(rd.result));
+      state = { ...structuredClone(DEFAULT_STATE), ...imported, sections: { ...DEFAULT_STATE.sections, ...(imported.sections || {}) } };
+      saveState(); location.reload();
+    } catch(err) { alert("올바른 JSON 백업 파일이 아닙니다."); }
+  };
+  rd.readAsText(f);
+});
+$("resetAllBtn").addEventListener("click", async () => {
+  if (!confirm("모든 설정과 입력한 일정·서류 목록을 초기화할까요?")) return;
+  localStorage.removeItem(STORE_KEY);
+  await clearAllLocalFiles();
+  location.reload();
+});
+
+function openEditModal(title, fields, onSubmit) {
+  $("editTitle").textContent = title;
+  $("editForm").innerHTML = fields.map(f => `
+    <div class="inp-col">
+      <label>${esc(f.label)}</label>
+      <input name="${esc(f.name)}" value="${esc(f.value || "")}" placeholder="${esc(f.placeholder || "")}">
+    </div>
+  `).join("") + `<button class="btn" type="submit">저장하기</button>`;
+  $("editForm").onsubmit = (e) => {
+    e.preventDefault();
+    const fd = new FormData($("editForm"));
+    const obj = {};
+    fields.forEach(f => { obj[f.name] = String(fd.get(f.name) || "").trim(); });
+    $("editDlg").close();
+    onSubmit(obj);
+  };
+  $("editDlg").showModal();
+}
+$("editClose").addEventListener("click", () => $("editDlg").close());
+
+applyMetaAndVisibility();
+renderDocs();
+renderItinerary();
+renderBookings();
+renderTalk();
+loadWx();
+loadFx();
+}
+</script>
+</body>
+</html>
